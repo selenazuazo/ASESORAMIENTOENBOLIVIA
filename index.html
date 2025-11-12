@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asesoramiento Administrativo - Zonas Rurales y Urbanas de Bolivia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d5016 50%, #1a1a1a 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        nav {
+            background: #0d0d0d;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border-bottom: 3px solid #f39c12;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        section {
+            padding: 4rem 0;
+        }
+
+        section:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        h2 {
+            color: #1a1a1a;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #27ae60, #f39c12, #e67e22);
+        }
+
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .servicio-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-top: 4px solid #27ae60;
+            border-left: 2px solid #f39c12;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(243, 156, 18, 0.3);
+            border-top-color: #e67e22;
+        }
+
+        .servicio-card h3 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .servicio-card p {
+            color: #666;
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .beneficios-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .beneficio-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            padding: 1.5rem;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .beneficio-item .check {
+            color: #27ae60;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #27ae60 50%, #1a1a1a 100%);
+            color: white;
+            text-align: center;
+            padding: 4rem 2rem;
+            border-top: 4px solid #f39c12;
+            border-bottom: 4px solid #e67e22;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+            color: #1a1a1a;
+            padding: 1rem 3rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-top: 2rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(230, 126, 34, 0.6);
+            background: linear-gradient(135deg, #e67e22 0%, #f39c12 100%);
+        }
+
+        .contacto-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .contacto-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            min-width: 250px;
+            text-align: center;
+        }
+
+        .contacto-item h3 {
+            color: #1a1a1a;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f39c12;
+            padding-bottom: 0.5rem;
+        }
+
+        footer {
+            background: #0d0d0d;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            border-top: 3px solid #27ae60;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .servicios-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <h1>Asesoramiento Administrativo</h1>
+                <p class="subtitle">Soluciones profesionales para zonas rurales y urbanas de Bolivia</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#beneficios">Beneficios</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="inicio">
+        <div class="container">
+            <h2>Bienvenidos</h2>
+            <p style="text-align: center; font-size: 1.1rem; max-width: 800px; margin: 2rem auto; color: #666;">
+                Somos especialistas en brindar asesoramiento administrativo personalizado a los gobiernos municipales utilizando tecnologías
+                de última generación para empresas, emprendimientos y organizaciones, nos comprometemos a llevar soluciones profesionales tanto a zonas urbanas como rurales, impulsando el crecimiento y desarrollo de Bolivia.
+            </p>
+        </div>
+    </section>
+
+    <section id="servicios">
+        <div class="container">
+            <h2>Nuestros Servicios</h2>
+            <div class="servicios-grid">
+                <div class="servicio-card">
+                    <div class="icon">📊</div>
+                    <h3>Gestión Administrativa</h3>
+                    <p>Optimizamos los procesos administrativos de tu empresa, mejorando la eficiencia operativa y reduciendo costos innecesarios.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="icon">📋</div>
+                    <h3>Organización Empresarial</h3>
+                    <p>Diseñamos estructuras organizacionales efectivas adaptadas a las necesidades específicas de tu negocio.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="icon">💼</div>
+                    <h3>Planificación Estratégica</h3>
+                    <p>Desarrollamos planes estratégicos que impulsan el crecimiento sostenible de tu emprendimiento.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="icon">📈</div>
+                    <h3>Control de Gestión</h3>
+                    <p>Implementamos sistemas de control que te permiten tomar decisiones informadas basadas en datos reales.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="icon">🤝</div>
+                    <h3>Capacitación</h3>
+                    <p>Formamos a tu equipo en buenas prácticas administrativas para fortalecer las capacidades internas.</p>
+                </div>
+
+                <div class="servicio-card">
+                    <div class="icon">🌾</div>
+                    <h3>Asesoría Rural</h3>
+                    <p>Servicios especializados para emprendimientos agrícolas, cooperativas y comunidades rurales.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="beneficios">
+        <div class="container">
+            <h2>¿Por Qué Elegirnos?</h2>
+            <div class="beneficios-list">
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Experiencia Local</strong>
+                        <p>Conocemos la realidad boliviana y adaptamos nuestros servicios a cada contexto.</p>
+                    </div>
+                </div>
+
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Cobertura Nacional</strong>
+                        <p>Atendemos tanto en zonas urbanas como rurales de todo el país.</p>
+                    </div>
+                </div>
+
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Soluciones Personalizadas</strong>
+                        <p>Cada negocio es único y merece atención especializada.</p>
+                    </div>
+                </div>
+
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Precios Accesibles</strong>
+                        <p>Servicios profesionales con tarifas justas y transparentes.</p>
+                    </div>
+                </div>
+
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Compromiso Social</strong>
+                        <p>Contribuimos al desarrollo económico de comunidades rurales.</p>
+                    </div>
+                </div>
+
+                <div class="beneficio-item">
+                    <span class="check">✓</span>
+                    <div>
+                        <strong>Resultados Medibles</strong>
+                        <p>Implementamos indicadores para evaluar el impacto de nuestro trabajo.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <div class="container">
+            <h2 style="color: white;">¿Listo para Impulsar tu Negocio?</h2>
+            <p style="font-size: 1.2rem; margin: 1rem 0;">Contáctanos hoy y descubre cómo podemos ayudarte a alcanzar tus objetivos</p>
+            <a href="#contacto" class="cta-button">Solicitar Asesoría</a>
+        </div>
+    </div>
+
+    <section id="contacto">
+        <div class="container">
+            <h2>Contacto</h2>
+            <p style="text-align: center; margin-bottom: 2rem; color: #666;">
+                Estamos listos para atenderte. Comunícate con nosotros y juntos encontraremos la mejor solución para tu negocio.
+            </p>
+            <div class="contacto-info">
+                <div class="contacto-item">
+                    <h3>📍 Ubicación</h3>
+                    <p>Cochabamba, Bolivia<br>Con cobertura en zonas rurales y urbanas</p>
+                </div>
+
+                <div class="contacto-item">
+                    <h3>📞 Teléfono</h3>
+                    <p>72233388<br>WhatsApp disponible</p>
+                </div>
+
+                <div class="contacto-item">
+                    <h3>✉️ Correo</h3>
+                    <p>zuazoramiro@gmail.com<br>Respondemos en 24 horas</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Asesoramiento Administrativo Bolivia. Todos los derechos reservados.</p>
+            <p style="margin-top: 0.5rem; opacity: 0.8;">Impulsando el desarrollo empresarial en toda Bolivia</p>
+        </div>
+    </footer>
+</body>
+</html>
